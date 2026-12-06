@@ -16,10 +16,13 @@ noteBtn.addEventListener("click", () => {
     note.classList.toggle("d-none");
     const hidden = note.classList.contains("d-none");
 
-    noteBtn.textContent =
-        hidden
-            ? "Show note"
-            : "Hide note";
+    if (hidden) {
+      noteBtn.textContent = "Show note";
+      console.log("Note hidden");
+    } else {
+      noteBtn.textContent = "Hide note";
+      console.log("Note shown");
+    }
     // and update aria-expanded.
     noteBtn.setAttribute(
         "aria-expanded",
@@ -43,10 +46,12 @@ themeBtn.addEventListener("click", () => {
     html.setAttribute("data-bs-theme", "dark");
     themeBtn.textContent = "Light mode";
     themeBtn.setAttribute("aria-pressed", "true");
+    console.log("Dark mode activated");
   } else {
     html.setAttribute("data-bs-theme", "light");
     themeBtn.textContent = "Dark mode";
     themeBtn.setAttribute("aria-pressed", "false");
+    console.log("Light mode activated");
   }
 });
 
