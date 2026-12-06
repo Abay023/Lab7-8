@@ -17,11 +17,11 @@ noteBtn.addEventListener("click", () => {
     const hidden = note.classList.contains("d-none");
 
     if (hidden) {
-      noteBtn.textContent = "Show note";
-      console.log("Note hidden");
+        noteBtn.textContent = "Show note";
+        //console.log("Note hidden");
     } else {
-      noteBtn.textContent = "Hide note";
-      console.log("Note shown");
+        noteBtn.textContent = "Hide note";
+        //console.log("Note shown");
     }
     // and update aria-expanded.
     noteBtn.setAttribute(
@@ -39,20 +39,20 @@ noteBtn.addEventListener("click", () => {
 const themeBtn = document.querySelector("#themeBtn");
 
 themeBtn.addEventListener("click", () => {
-  const html = document.documentElement;
-  const currentTheme = html.getAttribute("data-bs-theme");
+    const html = document.documentElement;
+    const currentTheme = html.getAttribute("data-bs-theme");
 
-  if (currentTheme === "light") {
-    html.setAttribute("data-bs-theme", "dark");
-    themeBtn.textContent = "Light mode";
-    themeBtn.setAttribute("aria-pressed", "true");
-    console.log("Dark mode activated");
-  } else {
-    html.setAttribute("data-bs-theme", "light");
-    themeBtn.textContent = "Dark mode";
-    themeBtn.setAttribute("aria-pressed", "false");
-    console.log("Light mode activated");
-  }
+    if (currentTheme === "light") {
+        html.setAttribute("data-bs-theme", "dark");
+        themeBtn.textContent = "Light mode";
+        themeBtn.setAttribute("aria-pressed", "true");
+       //console.log("Dark mode activated");
+    } else {
+        html.setAttribute("data-bs-theme", "light");
+        themeBtn.textContent = "Dark mode";
+        themeBtn.setAttribute("aria-pressed", "false");
+        //console.log("Light mode activated");
+    }
 });
 
 
@@ -93,12 +93,12 @@ function cardHTML(item) {
           <p>${priceLabel(item.price)}</p>
 
           <button
-            type="button"
-            class="save-btn"
+            class="save-btn btn btn-primary"
             data-id="${item.id}"
             aria-pressed="false">
             Save
           </button>
+
 
         </div>
       </div>
@@ -116,39 +116,24 @@ tourList.innerHTML = items
 // - Save buttons toggle is-saved, the text Save / Saved and aria-pressed.
 //   #savedCount always shows how many items are saved.
 
-
-const savedIds = [];
 const savedCount = document.querySelector("#savedCount");
 
+let count = 0;
+
 tourList.addEventListener("click", (event) => {
+  const button = event.target.closest(".save-btn");
 
-    const btn = event.target.closest(".save-btn");
+  if (!button) return;
 
-    if (!btn) return;
+  const saved = button.classList.toggle("is-saved");
 
-    const id = Number(btn.dataset.id);
+  button.textContent = saved
+    ? "Saved"
+    : "Save";
 
-    const isSaved = btn.classList.toggle("is-saved");
+  button.setAttribute("aria-pressed", saved);
 
+  count += saved ? 1 : -1;
 
-    btn.textContent = isSaved
-        ? "Saved"
-        : "Save";
-
-    btn.setAttribute(
-        "aria-pressed",
-        isSaved
-    );
-
-    if (isSaved) {
-        savedIds.push(id);
-    } else {
-        savedIds.splice(
-            savedIds.indexOf(id),
-            1
-        );
-    }
-
-    savedCount.textContent = savedIds.length;
-
+  savedCount.textContent = count;
 });
