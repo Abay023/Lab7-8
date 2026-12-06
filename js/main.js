@@ -13,8 +13,8 @@ const noteBtn = document.querySelector("#noteBtn");
 
 noteBtn.addEventListener("click", () => {
 
-    const hidden =
-        note.classList.toggle("d-none");
+    note.classList.toggle("d-none");
+    const hidden = note.classList.contains("d-none");
 
     noteBtn.textContent =
         hidden
@@ -36,28 +36,21 @@ noteBtn.addEventListener("click", () => {
 const themeBtn = document.querySelector("#themeBtn");
 
 themeBtn.addEventListener("click", () => {
+  const html = document.documentElement;
+  const currentTheme = html.getAttribute("data-bs-theme");
 
-    const root = document.documentElement;
-
-    const goDark =
-        root.getAttribute("data-bs-theme") !== "dark";
-
-    root.setAttribute(
-        "data-bs-theme",
-        goDark ? "dark" : "light"
-    );
-
-    themeBtn.textContent =
-        goDark
-            ? "Light mode"
-            : "Dark mode";
-
-    themeBtn.setAttribute(
-        "aria-pressed",
-        goDark
-    );
-
+  if (currentTheme === "light") {
+    html.setAttribute("data-bs-theme", "dark");
+    themeBtn.textContent = "Light mode";
+    themeBtn.setAttribute("aria-pressed", "true");
+  } else {
+    html.setAttribute("data-bs-theme", "light");
+    themeBtn.textContent = "Dark mode";
+    themeBtn.setAttribute("aria-pressed", "false");
+  }
 });
+
+
 // PART C: CARDS FROM THE ARRAY
 // - priceLabel(price): "Free" if 0, "Under $5" if less than 5, else "$" + price.
 
@@ -84,19 +77,19 @@ function priceLabel(price) {
 function cardHTML(item) {
 
     return `
-    <div class="col-12 col-md-6 col-lg-4">
+    <div class="col-12 md:col-6 lg:col-4">
       <div class="card h-100">
-        <div class="card-body d-flex flex-column">
+        <div class="card-body">
 
-          <h3 class="card-title">${item.title}</h3> 
+          <h3>${item.title}</h3>
 
-          <p>
-            ${item.category} · ${priceLabel(item.price)}
-          </p>
-          
+          <p>${item.category}</p>
+
+          <p>${priceLabel(item.price)}</p>
+
           <button
             type="button"
-            class="btn-solid theme-primary mt-auto save-btn"
+            class="save-btn"
             data-id="${item.id}"
             aria-pressed="false">
             Save
@@ -107,6 +100,7 @@ function cardHTML(item) {
     </div>
   `;
 }
+
 // - Draw the cards into #tourList with map and join.
 const tourList = document.querySelector("#tourList");
 
